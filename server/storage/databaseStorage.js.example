@@ -1,0 +1,38 @@
+/**
+ * 数据库存储实现示例（占位）
+ * 复制为 databaseStorage.js 并实现后，在 storage/index.js 中启用
+ *
+ * 需实现的接口：
+ * - getPlan() -> Promise<Plan|null>
+ * - savePlan(plan) -> Promise<void>
+ * - getDailyRecords() -> Promise<Record<string, number>>
+ * - saveDailyRecord(dateKey, weight) -> Promise<void>
+ *
+ * 示例（以 SQLite/PostgreSQL 为例）：
+ *
+ * export function createDatabaseStorage() {
+ *   const pool = createPool(process.env.DATABASE_URL)
+ *   return {
+ *     async getPlan() {
+ *       const row = await pool.query('SELECT * FROM plan LIMIT 1')
+ *       return row.rows[0] ? { ...row.rows[0], startDate: row.rows[0].start_date } : null
+ *     },
+ *     async savePlan(plan) {
+ *       await pool.query(
+ *         'INSERT INTO plan (start_weight, weeks, goal_kg, start_date) VALUES ($1,$2,$3,$4) ON CONFLICT (id) DO UPDATE SET ...',
+ *         [plan.startWeight, plan.weeks, plan.goalKg, plan.startDate]
+ *       )
+ *     },
+ *     async getDailyRecords() {
+ *       const rows = await pool.query('SELECT date_key, weight FROM daily_records')
+ *       return Object.fromEntries(rows.rows.map(r => [r.date_key, r.weight]))
+ *     },
+ *     async saveDailyRecord(dateKey, weight) {
+ *       await pool.query(
+ *         'INSERT INTO daily_records (date_key, weight) VALUES ($1,$2) ON CONFLICT (date_key) DO UPDATE SET weight=$2',
+ *         [dateKey, weight]
+ *       )
+ *     },
+ *   }
+ * }
+ */

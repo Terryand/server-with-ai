@@ -1,0 +1,46 @@
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.app__header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.app__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app__subtitle {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.app__main {
+  display: flex;
+  flex-direction: column;
+}
+
+.app__loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  font-size: 1.125rem;
+  color: var(--text-muted);
+}
+
+.app__error {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff0f0;
+  color: #c41e3a;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
